@@ -1,13 +1,20 @@
 # Auth Inbox 📬
 
-[English](https://github.com/TooonyChen/AuthInbox/blob/main/README.md) | [简体中文](https://github.com/TooonyChen/AuthInbox/blob/main/README_CN.md)
+## Bilingual UI in this fork
+
+The [web app](web/) supports English and Simplified Chinese. It remembers the local language choice and preserves message content, codes and form state. Run `npm run build` inside web and check sign-in, inbox and message details in both languages.
+
+The [UI maintenance notes](maintenance/authinbox-i18n-20261115/README.md) describe an assets-only update that preserves the backend, bindings and database. The [root workflow](.github/workflows/main.yml) can deploy the entire Worker on pushes to main or manual dispatch. Keep documentation changes out of that deployment path.
+
+## Upstream installation reference
+
+The clone, database and deployment instructions below apply to a fresh upstream installation.
+
+[English](./README.md) | [简体中文](./README_CN.md)
 
 **Auth Inbox** is an open-source project that securely receive and views authentication emails using [Cloudflare](https://cloudflare.com/)'s free serverless services. It automatically processes incoming emails, extracts verification codes or links, and stores them in a database. A user-friendly web interface is provided for administrators to easily review the extracted information. AuthInbox also supports real-time notifications via Bark, making it a comprehensive and hassle-free solution for email authentication management.
 
 Don't wanna receive ads and spams on your main email? Want a bunch of alternative email for register services and websites? Try this **secure**, **serverless**, **light** service!
-
-
-[![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/TooonyChen/AuthInbox)
 
 ![Framework](https://github.com/user-attachments/assets/fb5a0204-85fd-4663-9f9d-cd90a4a1fa96)
 
@@ -110,9 +117,7 @@ If there is no code, clickable link, or this is an advertisement email, return:
 
    2. **Deploy the Cloudflare Worker**
 
-      [![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/TooonyChen/AuthInbox)
-
-      1. Click the button on the top to fork this repository or directly fork this repository.
+      1. Fork the upstream repository for a fresh installation.
 
       2. Open the repository that you fork, find the `Actions` page, find `Deploy Auth Inbox to Cloudflare Workers`, and click `enable workflow` to activate the workflows.
 
@@ -121,7 +126,7 @@ If there is no code, clickable link, or this is an advertisement email, return:
          - `CLOUDFLARE_API_TOKEN`: Cloudflare API Token.
          - `TOML`: Configuration file, refer to [wrangler.toml with comments](https://github.com/TooonyChen/AuthInbox/blob/main/wrangler.toml.example). **Please use the [version without comments](https://github.com/TooonyChen/AuthInbox/blob/main/wrangler.toml.example.clear) in adding the secret in case of unknown errors.**
 
-      4. Back to `Action` Page in your repository, find `Deploy Auth Inbox to Cloudflare Workers` and press `Run workflow` to deploy the worker. If you can't find the `Run workflow` button, you can trigger GitHub Actions automatically by making a small edit to the `readme.md` file in your repository.
+      4. Back to `Action` Page in your repository, find `Deploy Auth Inbox to Cloudflare Workers` and press `Run workflow` to deploy the worker.
 
       5. After the deployment is successful, you can find the URL of your worker in the `Deploy Auth Inbox to Cloudflare Workers` workflow log.
 

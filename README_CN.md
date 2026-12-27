@@ -1,6 +1,16 @@
 # Auth Inbox 验证邮局 📬
 
-[English](https://github.com/TooonyChen/AuthInbox/blob/main/README.md) | [简体中文](https://github.com/TooonyChen/AuthInbox/blob/main/README_CN.md)
+## 本仓库的双语界面
+
+[前端源码](web/) 支持中英文切换。首次按浏览器语言显示，后续优先读取本机选择。邮件、验证码和密钥保持原文。进入 web 目录后使用 `npm run build` 构建，验证登录、收件箱、详情页和语言切换时的表单状态。
+
+[双语维护记录](maintenance/authinbox-i18n-20261115/README.md) 对应静态资源更新。保留现有 Worker 后端、绑定和数据库。根目录的 [Actions 工作流](.github/workflows/main.yml) 在推送 main 或手动运行时可部署整个 Worker，不能用它代替单独更新前端。仅修改文档的提交应避免触发部署。
+
+## 上游安装参考
+
+下文的克隆、建库和完整部署步骤仅供新建上游实例参考。
+
+[English](./README.md) | [简体中文](./README_CN.md)
 
 **Auth Inbox** 是一个自建的开源多邮箱验证码的接码平台，基于 [Cloudflare](https://cloudflare.com/) 的免费服务。它可以自动处理收到的邮件，提取验证码或链接，并将其存储在数据库中。管理员可以通过一个用户友好的网页界面轻松查看提取的信息。AuthInbox 还支持通过 Bark 进行实时通知，使其成为一个全面且省心的邮件认证管理解决方案。
 
@@ -110,9 +120,7 @@ If there is no code, clickable link, or this is an advertisement email, return:
 
 	2. **部署 Cloudflare Worker**
 
-		[![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/TooonyChen/AuthInbox)
-
-		1. 点击上方按钮 fork 此仓库，或直接 fork 此仓库。
+		1. 新建实例时从上游仓库创建自己的副本。
 
 		2. 打开你 fork 的仓库，找到 `Actions` 页面，找到 `Deploy Auth Inbox to Cloudflare Workers`，并点击 `enable workflow` 激活 workflow。
 
@@ -121,7 +129,7 @@ If there is no code, clickable link, or this is an advertisement email, return:
 			- `CLOUDFLARE_API_TOKEN`: Cloudflare API Token。
 			- `TOML`: 配置文件，参考 [带有注释的wrangler.toml](https://github.com/TooonyChen/AuthInbox/blob/main/wrangler.toml.example)。**添加至secrets时，请使用[不带注释的版本](https://github.com/TooonyChen/AuthInbox/blob/main/wrangler.toml.example.clear)来避免奇怪的报错。**
 
-		4. 返回你仓库的 `Actions` 页面，找到 `Deploy Auth Inbox to Cloudflare Workers`，并按 `Run workflow` 来部署 worker。如果没找到 `Run workflow` 按钮，请你随便修改一下repo中的`readme.md`文件，让Github Actions自动运行。
+		4. 返回你仓库的 `Actions` 页面，找到 `Deploy Auth Inbox to Cloudflare Workers`，并按 `Run workflow` 来部署 worker。
 
 		5. 部署成功后，你可以在 `Deploy Auth Inbox to Cloudflare Workers` 的 workflow 日志中找到你的 worker URL。
 

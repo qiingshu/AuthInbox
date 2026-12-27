@@ -4,10 +4,74 @@ on:
   push:
     branches:
       - main
+  pull_request:
+  pull_request:
   workflow_dispatch:
 
 jobs:
+  privacy:
+    outputs:
+      publish: ${{ steps.scope.outputs.publish }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check added content without printing it
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 .github/privacy.py "$BEFORE" "$HEAD_SHA"
+
+      - name: Keep manual releases and code changes
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          publish=true
+          if [ "$GITHUB_EVENT_NAME" = push ] && git diff --quiet --no-ext-diff "$BEFORE" HEAD -- . ':(exclude,glob)*.md' ':(exclude,glob)docs/**/*.md' ':(exclude,glob)maintenance/**/*.md'; then
+            publish=false
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+
+  privacy:
+    outputs:
+      publish: ${{ steps.scope.outputs.publish }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check added content without printing it
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 .github/privacy.py "$BEFORE" "$HEAD_SHA"
+
+      - name: Keep manual releases and code changes
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          publish=true
+          if [ "$GITHUB_EVENT_NAME" = push ] && git diff --quiet --no-ext-diff "$BEFORE" HEAD -- . ':(exclude,glob)*.md' ':(exclude,glob)docs/**/*.md' ':(exclude,glob)maintenance/**/*.md'; then
+            publish=false
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+
   deploy:
+    needs: privacy
+    if: github.event_name != 'pull_request' && needs.privacy.outputs.publish == 'true'
+    needs: privacy
+    if: github.event_name != 'pull_request' && needs.privacy.outputs.publish == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
